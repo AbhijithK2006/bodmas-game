@@ -1,0 +1,403 @@
+/* Light High-Tech Science Lab Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif !important;
+}
+
+body.light-mode {
+    background-color: #F8F9FA;
+    color: #212529;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    /* Clean blueprint/lab grid */
+    background-image: 
+        linear-gradient(rgba(0, 123, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 123, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* Base UI */
+.terminal-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 40px;
+    z-index: 5;
+    position: relative;
+    text-align: center;
+}
+
+.neon-title {
+    font-size: 4rem;
+    color: #212529;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.pulse-red {
+    color: #dc3545;
+    animation: textPulse 2s infinite;
+}
+
+@keyframes textPulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.sys-msg {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-bottom: 50px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.menu-actions {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.cyber-btn {
+    background: #fff;
+    color: #007bff;
+    border: 2px solid #007bff;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.1);
+}
+
+.cyber-btn:hover {
+    background: #007bff;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+}
+
+.cyber-btn.secondary {
+    border-color: #6c757d;
+    color: #6c757d;
+    box-shadow: none;
+}
+.cyber-btn.secondary:hover {
+    background: #6c757d;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+}
+
+.status-bar {
+    border-top: 2px solid #dee2e6;
+    padding-top: 20px;
+    width: 60%;
+    margin: 0 auto;
+    text-align: center;
+    color: #6c757d;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Modals */
+.cyber-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.cyber-modal.show { opacity: 1; pointer-events: all; }
+
+.modal-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    position: relative;
+    border: 1px solid #dee2e6;
+}
+
+.modal-box.danger { border-top: 5px solid #dc3545; }
+.modal-box.danger .cyber-btn { border-color: #dc3545; color: #dc3545; }
+.modal-box.danger .cyber-btn:hover { background: #dc3545; color: #fff; box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);}
+.modal-box.danger h2.glitch-text { color: #dc3545; }
+
+.modal-box.success { border-top: 5px solid #28a745; }
+.modal-box.success h2 { color: #28a745; }
+
+.modal-box.awesome { border-top: 5px solid #007bff; text-align: center; }
+.modal-box.awesome h2 { color: #007bff; font-size: 2rem; margin-bottom:15px; }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #f8f9fa;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.close-btn { background: #f8f9fa; border: none; font-size: 1rem; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; color: #6c757d;}
+.close-btn:hover { background: #e9ecef; color: #dc3545; }
+
+.bodmas-legend {
+    margin: 20px 0;
+    padding: 15px;
+    background: #e6f2ff;
+    border-left: 4px solid #007bff;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+}
+.bodmas-legend .highlight { color: #007bff; font-weight: bold; }
+.warning { color: #dc3545; margin-top: 15px; font-weight: 600; font-size: 0.95rem; }
+
+
+/* ===========================
+   Game Core
+   =========================== */
+.hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #fff;
+    border-bottom: 1px solid #dee2e6;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    z-index: 10;
+    position: relative;
+}
+
+.hud-btn { background: none; border: none; color: #6c757d; cursor: pointer; text-decoration: none; font-size: 1.1rem; font-weight: 600; transition: color 0.2s;}
+.hud-btn:hover { color: #212529; }
+
+.timer-display {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #212529;
+    letter-spacing: 2px;
+}
+.timer-display.low-time {
+    color: #dc3545;
+    animation: textPulse 1s infinite;
+}
+
+.hud-center { font-size: 1.2rem; font-weight: 600; color: #6c757d;}
+.accent-text { color: #007bff; }
+.score-display { margin-left: 15px; color: #28a745; }
+.score-breakdown { font-weight: 600; color: #007bff; margin: 15px 0; }
+
+.game-core {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px); /* Allow expansion beyond viewport */
+    z-index: 5;
+    position: relative;
+}
+
+/* Status Panel */
+.status-panel {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+/* Remaining original code down to errorShake */
+.panel-box {
+    background: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 12px;
+    padding: 15px 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.label {
+    font-size: 0.85rem;
+    color: #495057;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.strike-lights { display: flex; gap: 10px; justify-content: center; }
+.strike-light {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e9ecef;
+    border: 2px solid #adb5bd;
+    transition: all 0.3s;
+}
+.strike-light.active {
+    background: #dc3545;
+    border-color: #dc3545;
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.4);
+}
+
+.protocol-text {
+    font-size: 1.4rem;
+    color: #0056b3;
+    font-weight: 800;
+}
+
+
+/* Circuit Board Grid */
+.circuit-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.circuit-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #fff;
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    border: 1px solid #e9ecef;
+}
+
+.node {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #495057;
+    background: #f8f9fa;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    transition: all 0.3s;
+    position: relative;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.node.merged {
+    animation: labMerge 0.5s ease forwards;
+    background: #e6f2ff;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.wire {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    color: #6c757d;
+    font-size: 1.8rem;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s;
+    border: 2px dashed #adb5bd;
+    border-radius: 50%;
+}
+
+.wire:hover {
+    border-style: solid;
+    border-color: #007bff;
+    color: #fff;
+    background: #007bff;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.wire.brackets { color: #6f42c1; border-color: #6f42c1; }
+.wire.brackets:hover { background: #6f42c1; color:#fff; box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3); }
+
+/* Animations */
+@keyframes labMerge {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); box-shadow: 0 10px 20px rgba(0,123,255,0.2); }
+    100% { transform: scale(1); }
+}
+
+.screen-shake {
+    animation: errorShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes errorShake {
+    0% { transform: translateX(0); background-color: #F8F9FA;}
+    15% { transform: translateX(-10px); background-color: #ffeeba;}
+    30% { transform: translateX(8px); background-color: #ffeeba;}
+    45% { transform: translateX(-6px); }
+    60% { transform: translateX(4px); }
+    75% { transform: translateX(-2px); }
+    100% { transform: translateX(0); background-color: #F8F9FA;}
+}
+
+/* ===========================
+   Responsive Design (Mobile & Small Tablets)
+   =========================== */
+@media (max-width: 900px) {
+    .terminal-container { padding: 20px; justify-content: flex-start; margin-top: 5vh; }
+    .neon-title { font-size: 2.2rem; line-height: 1.2; text-shadow: none; }
+    .sys-msg { font-size: 0.85rem; margin-bottom: 20px; }
+    .menu-actions { flex-direction: column; width: 100%; gap: 15px; }
+    .cyber-btn { font-size: 1.1rem; padding: 12px; width: 100%; text-align: center; }
+    
+    .hud-top {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 10px;
+    }
+    .hud-center {
+        font-size: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        align-items: center;
+    }
+    .score-display { margin-left: 0; }
+    .timer-display { font-size: 2.2rem; margin-top: 5px; }
+    
+    .status-panel { gap: 15px; padding: 10px; flex-direction: column; margin-top: 0; }
+    .protocol-text { font-size: 1.1rem; }
+    .panel-box { padding: 10px 15px; }
+    
+    .circuit-area { padding: 10px; align-items: flex-start; }
+    .circuit-grid { padding: 20px 10px; gap: 8px; width: 100%; }
+    
+    /* Shrink the objects for very small screens */
+    .node { width: 45px; height: 45px; font-size: 1.2rem; border-radius: 8px; }
+    .wire { width: 35px; height: 35px; font-size: 1.1rem; }
+    
+    .modal-box { padding: 20px 15px; max-height: 90vh; overflow-y: auto; }
+    .modal-box h2 { font-size: 1.4rem; }
+}
